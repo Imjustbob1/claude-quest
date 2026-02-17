@@ -1,7 +1,7 @@
 {
   "name": "claude-quest-mcp",
-  "version": "0.1.0",
-  "description": "Learn Claude by using Claude. A gamified MCP app that teaches you Claude skills through real, hands-on quests — graded by Claude itself.",
+  "version": "0.2.0",
+  "description": "An AI apprenticeship — learn Claude by using Claude. Hands-on quests graded through Socratic dialogue. Teach-back challenges. Prompt battles. A rival named Alex. Spaced repetition. Real artifacts you keep.",
   "type": "module",
   "main": "dist/index.js",
   "bin": { "claude-quest": "dist/index.js" },
