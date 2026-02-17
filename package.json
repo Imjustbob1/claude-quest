@@ -5,9 +5,11 @@
   "type": "module",
   "main": "dist/index.js",
   "bin": { "claude-quest": "dist/index.js" },
+  "files": ["dist", "README.md", "LICENSE"],
   "scripts": {
     "build": "tsc",
-    "start": "node dist/index.js"
+    "start": "node dist/index.js",
+    "prepublishOnly": "pnpm build"
   },
   "keywords": ["mcp", "claude", "learning", "gamification", "education"],
   "author": "Bob <bob@getmcpapps.com>",

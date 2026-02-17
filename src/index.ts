@@ -731,7 +731,7 @@ server.tool(
   async () => {
     const state = loadState();
     const level = getLevelInfo(state.xp);
-    const completed = Object.values(state.completedQuests).filter(q => q.score === 'pass');
+    const completed = Object.entries(state.completedQuests).filter(([, q]) => q.score === 'pass');
 
     return {
       content: [{
@@ -748,8 +748,7 @@ server.tool(
 - 🧰 Artifacts: ${state.toolbox.length}
 
 ## Completed Quests
-${completed.length > 0 ? Object.entries(state.completedQuests)
-  .filter(([, v]) => v.score === 'pass')
+${completed.length > 0 ? completed
   .map(([id, v]) => {
     const q = getQuestById(id);
     return `- ✅ **${q?.title || id}** — completed ${v.completedAt?.split('T')[0] || 'unknown'} (${v.attempts} attempt${v.attempts > 1 ? 's' : ''})`;
@@ -769,7 +768,10 @@ server.tool(
   'reset_progress',
   'Reset all progress. Cannot be undone.',
   { confirm: z.literal('yes').describe('Must be "yes" to confirm') },
-  async () => {
+  async ({ confirm }) => {
+    if (confirm !== 'yes') {
+      return { content: [{ type: 'text' as const, text: '❌ Pass confirm="yes" to reset.' }] };
+    }
     saveState({
       name: '',
       xp: 0,
